@@ -1,69 +1,118 @@
-import Image from "next/image";
+import Link from "next/link";
+import HeroType from "@/components/HeroType";
+import Reveal from "@/components/Reveal";
+import AppsRail from "@/components/AppsRail";
+import ProcessTimeline from "@/components/ProcessTimeline";
+import PostList from "@/components/PostList";
+import CopyEmail from "@/components/CopyEmail";
+import { site, services, process, skills } from "@/lib/site";
+import { apps } from "@/lib/apps";
+import { posts, readingTime } from "@/lib/posts";
 
 export default function Home() {
+  const latest = posts.slice(0, 3).map(({ body, ...p }) => ({ ...p, minutes: readingTime({ ...p, body }) }));
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <>
+      <section className="hero">
+        <div className="wrap hero-inner">
+          <HeroType lines={[site.firstName, site.lastName]} />
+          <div className="hero-copy">
+            <p className="hero-role">{site.role}</p>
+            <p className="hero-intro">{site.intro}</p>
+            <div className="hero-actions">
+              <a className="btn btn-light" href="#contact">
+                Start a project
+              </a>
+              <Link className="btn btn-ghost-light" href="/blog">
+                Read the blog
+              </Link>
+            </div>
+          </div>
+          <p className="hero-hint" aria-hidden="true">
+            Move your cursor over my name
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section id="services" className="section wrap">
+        <Reveal className="section-head">
+          <h2 className="h2">What I can do for you</h2>
+          <p className="lede">
+            I work with startups, agencies and product teams who need a senior front-end developer
+            without a long hiring process.
+          </p>
+        </Reveal>
+        <div className="services">
+          {services.map((s, i) => (
+            <Reveal key={s.title} className="service" delay={i * 80}>
+              <h3 className="h3">{s.title}</h3>
+              <p>{s.body}</p>
+              <p className="service-stack">{s.stack}</p>
+            </Reveal>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      <AppsRail apps={apps} />
+
+      <section className="section wrap split">
+        <Reveal className="section-head sticky-head">
+          <h2 className="h2">How a project runs</h2>
+          <p className="lede">Four steps, no surprises. Most projects go from first call to launch in four to eight weeks.</p>
+        </Reveal>
+        <ProcessTimeline steps={process} />
+      </section>
+
+      <section className="section wrap split">
+        <Reveal className="section-head">
+          <h2 className="h2">Tools I use every day</h2>
+          <p className="lede">
+            I pick boring, proven tools for client work and save the experiments for my own apps.
+          </p>
+        </Reveal>
+        <Reveal as="dl" className="skills">
+          {skills.map((s) => (
+            <div key={s.group} className="skill-row">
+              <dt>{s.group}</dt>
+              <dd>{s.items}</dd>
+            </div>
+          ))}
+        </Reveal>
+      </section>
+
+      <section className="section wrap">
+        <Reveal className="section-head row-head">
+          <h2 className="h2">From the blog</h2>
+          <Link className="text-link" href="/blog">
+            All posts
+          </Link>
+        </Reveal>
+        <PostList posts={latest} />
+      </section>
+
+      <section id="contact" className="contact">
+        <div className="wrap">
+          <Reveal>
+            <h2 className="contact-title">Have a project in mind?</h2>
+            <p className="contact-lede">
+              Tell me what you&rsquo;re building and when you need it. I reply within one working day.
+            </p>
+            <a className="contact-email" href={`mailto:${site.email}`}>
+              {site.email}
+            </a>
+            <div className="hero-actions">
+              <CopyEmail email={site.email} />
+              {site.socials.map((s) => (
+                <a key={s.label} className="btn btn-ghost-light" href={s.href} target="_blank" rel="noreferrer">
+                  {s.label}
+                </a>
+              ))}
+            </div>
+            <p className="contact-meta">{site.location}</p>
+          </Reveal>
+        </div>
+      </section>
+    </>
   );
 }
