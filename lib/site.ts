@@ -4,35 +4,48 @@ export const site = {
   firstName: "Pravin",
   lastName: "Sawant",
   role: "Senior front-end developer",
+  years: 5,
+  experience: "5+ years",
   intro:
     "I design and build fast, accessible web apps with React, Next.js and TypeScript — from the first Figma frame to production. Currently taking on freelance projects.",
   location: "India, working with clients worldwide",
-  email: "hello@pravinsawant.dev", // TODO: replace with your real email
-  url: "https://pravinsawant.dev", // TODO: replace with your domain
+  email: "psawant0015@gmail.com", // TODO: replace with your real email
+  url: "https://pravinsawant.in", // TODO: replace with your domain
   socials: [
-    { label: "GitHub", href: "https://github.com/" }, // TODO: add your profile URLs
-    { label: "LinkedIn", href: "https://www.linkedin.com/" },
-    { label: "X", href: "https://x.com/" },
+    { label: "GitHub", href: "https://github.com/IPSCODER" }, // TODO: add your profile URLs
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/pravin-sawant-dev/" },
+    { label: "X", href: "https://x.com/pravin25sawant" },
   ],
 };
 
+// Words on the two crossed scrolling ribbons under the hero.
+export const highlights = {
+  services: ["Web Apps", "Design Systems", "Performance Audits", "Full-stack Features"],
+  facts: ["5+ Years of Experience", "React · Next.js · TypeScript", "Freelance Worldwide"],
+};
+
+// `word` is the big scroll-lit word in the "What I build" section.
 export const services = [
   {
+    word: "Web Apps",
     title: "Front-end builds",
     body: "Production React and Next.js apps built from your designs: responsive, accessible, typed end to end and easy for your team to extend.",
     stack: "React, Next.js, TypeScript, Tailwind",
   },
   {
+    word: "Audits",
     title: "Performance and accessibility audits",
     body: "A clear report on what slows your site down or locks users out, ranked by impact, plus the fixes shipped as pull requests.",
     stack: "Core Web Vitals, Lighthouse, WCAG 2.2",
   },
   {
+    word: "Design Systems",
     title: "Design systems",
     body: "Component libraries with tokens, documentation and tests, so designers and developers stop rebuilding the same button.",
     stack: "Storybook, Radix, CSS variables",
   },
   {
+    word: "Full-stack",
     title: "Full-stack features",
     body: "When the front end needs a back end: APIs, auth, databases and deployment, kept simple and well documented.",
     stack: "Node.js, PostgreSQL, Prisma, Vercel",

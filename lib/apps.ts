@@ -21,8 +21,8 @@ export const apps: AppItem[] = [
       "Paste two colors and see their contrast ratio for every text size. When a pair fails, Contrast Lab suggests the nearest shades that pass, so you keep your brand and your users.",
     stack: ["Next.js", "TypeScript", "OKLCH color math"],
     status: "In progress",
-    color: "#C8C1FF",
-    ink: "#0D1321",
+    color: "#FF4D00",
+    ink: "#FFFFFF",
   },
   {
     slug: "easing-studio",
@@ -32,8 +32,8 @@ export const apps: AppItem[] = [
       "Drag the handles of a cubic-bezier curve and preview it on real UI: a modal, a toast, a page transition. Export to CSS, Framer Motion or the Web Animations API.",
     stack: ["React", "Canvas", "Web Animations API"],
     status: "In progress",
-    color: "#0D1321",
-    ink: "#F4F6F9",
+    color: "#F0F0F0",
+    ink: "#131313",
   },
   {
     slug: "snippetbox",
@@ -43,8 +43,8 @@ export const apps: AppItem[] = [
       "A fast, keyboard-first snippet manager with syntax highlighting, full-text search and shareable links. Works offline and syncs when you are back online.",
     stack: ["Next.js", "PostgreSQL", "Service Workers"],
     status: "Planned",
-    color: "#FFFFFF",
-    ink: "#0D1321",
+    color: "#2A2A2A",
+    ink: "#F0F0F0",
   },
   {
     slug: "invoice-desk",
@@ -54,7 +54,7 @@ export const apps: AppItem[] = [
       "Create a branded invoice in under a minute, track what has been paid and send polite reminders automatically. Built for people who would rather be coding.",
     stack: ["Next.js", "Prisma", "PDF rendering"],
     status: "Planned",
-    color: "#DDE3EE",
-    ink: "#0D1321",
+    color: "#C9C9C9",
+    ink: "#131313",
   },
 ];

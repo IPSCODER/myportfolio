@@ -5,7 +5,10 @@ export default function Footer() {
   return (
     <footer className="footer">
       <div className="wrap footer-inner">
-        <p className="footer-name">{site.name}</p>
+        <p className="footer-name">
+          {site.firstName.toLowerCase()}
+          <span className="nav-logo-dot">.</span>
+        </p>
         <nav className="footer-links" aria-label="Footer">
           <Link href="/apps">Apps</Link>
           <Link href="/blog">Blog</Link>
@@ -15,7 +18,9 @@ export default function Footer() {
             </a>
           ))}
         </nav>
-        <p className="footer-note">Designed and built by me with Next.js. No templates.</p>
+        <p className="footer-note">
+          © {site.name}. Designed and built with Next.js.
+        </p>
       </div>
     </footer>
   );
